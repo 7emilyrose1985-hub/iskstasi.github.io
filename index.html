@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настя Исхакова — портфолио (Copy)</title>
+<meta name="claude:search" content="Одностраничное портфолио дизайнера Насти Исхаковой: светлые серые блоки с крупными заголовками, фиксированное верхнее меню, карточка с фото, которая переворачивается при наведении, и два кейса с мокапами телефонов и планшета. Портфолио, лендинг-визитка, personal site.">
+<style>
+:root{--bg:#fff;--card:#F4F4F6;--card-back:#F1F1F4;--ink:#000;--ink-2:#0C0C0E;--blue:#1660F3;--gap:16px;--gutter:clamp(16px,5.3vw,76px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-top:115px;padding-bottom:79px}
+img{display:block;max-width:none;-webkit-user-drag:none;user-select:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:calc(1288px + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Фиксированное верхнее меню ===== -->
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:100;padding-top:35px;transition:padding .35s ease,background-color .35s ease,box-shadow .35s ease,backdrop-filter .35s ease;background:rgba(255,255,255,0)}
+.top.scrolled{padding-top:10px;padding-bottom:10px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 rgba(12,12,14,.07)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.avatar{position:relative;width:61px;height:64px;flex:none;overflow:hidden;transition:transform .35s ease,width .35s ease,height .35s ease}
+.avatar img{position:absolute;left:-5.43%;top:-13.87%;width:111.36%;height:117.55%}
+.top.scrolled .avatar{width:46px;height:48px}
+.loc{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.loc svg{width:18px;height:18px;flex:none}
+.nav{display:flex;align-items:center;gap:0;margin-right:11px}
+.nav a{display:block;padding:15px 22px;border-radius:999px;font-size:16px;font-weight:500;line-height:22px;color:var(--ink-2);transition:background-color .25s,color .25s;white-space:nowrap}
+.nav a:hover{background:#ECECF0}
+.nav a.on,.nav a.on:hover{background:var(--blue);color:#fff}
+@media (max-width:760px){
+  .nav{margin-right:0}
+  .top{padding-top:14px}.top.scrolled{padding-top:8px;padding-bottom:8px}
+  .avatar{width:44px;height:46px}.top.scrolled .avatar{width:38px;height:40px}
+  .loc span{display:none}
+  .nav a{padding:11px 11px;font-size:14px}
+}
+@media (max-width:560px){.loc{display:none}.avatar,.top.scrolled .avatar{width:36px;height:38px}.nav{min-width:0;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{padding:9px 8px;font-size:13px}.top .wrap{gap:8px}}
+@media (max-width:760px){body{padding-top:84px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="brand">
+      <a class="avatar" href="#home" aria-label="Наверх"><img src="avatar.webp" alt="Настя"></a>
+      <div class="loc"><svg viewBox="0 0 24 24" fill="#0C0C0E" aria-hidden="true"><path d="M21.2 2.8 2.9 10.6c-.8.4-.7 1.5.1 1.7l6.9 2 2 6.9c.3.9 1.4.9 1.7.1l7.8-18.3c.3-.8-.4-1.5-1.2-1.2Z"/></svg><span>Санкт-Петербург</span></div>
+    </div>
+    <nav class="nav" aria-label="Основное меню">
+      <a class="on" href="#home">Главная</a>
+      <a href="#" data-todo="резюме">Резюме</a>
+      <a href="#" data-todo="телеграм">Телеграм</a>
+      <a href="#" data-todo="почта">Почта</a>
+      <a href="#" data-todo="линкедин">Линкедин</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+
+<!-- ===== Герой: две карточки ===== -->
+<style>
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.flip,.concepts{aspect-ratio:636/479;container-type:inline-size;position:relative}
+.fig{position:absolute;overflow:hidden}
+.fig img{position:absolute}
+.face{position:absolute;inset:0;border-radius:5.03cqw;overflow:hidden;background:var(--card);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.h-title{position:absolute;left:8.18cqw;top:8.1cqw;font-size:max(20px,5.03cqw);line-height:1.2;font-weight:700;letter-spacing:-.01em;z-index:2}
+.chip{position:absolute;right:4.9cqw;top:6.6cqw;height:8.8cqw;min-height:34px;padding:0 4.4cqw;display:flex;align-items:center;background:#fff;border-radius:999px;font-size:max(13px,2.83cqw);font-weight:500;white-space:nowrap;z-index:2}
+/* переворот карты */
+.flip{perspective:1600px;cursor:default;outline:none}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.8,.25,1)}
+.flip:hover .flip-in,.flip:focus-visible .flip-in,.flip.is-flipped .flip-in{transform:rotateY(180deg)}
+.flip .back{transform:rotateY(180deg);background:var(--card-back)}
+.flip .face{box-shadow:0 0 0 0 rgba(0,0,0,0);transition:box-shadow .9s}
+.flip:hover .face{box-shadow:0 24px 50px -24px rgba(12,12,14,.35)}
+.back .h-title{top:8.3cqw}
+.about{position:absolute;left:8.18cqw;top:16.1cqw;list-style:none;font-size:max(14px,3.14cqw);line-height:1.4;font-weight:400;color:#0C0C0E;z-index:1}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="hero" aria-label="Обо мне и концепты">
+  <div class="flip" tabindex="0" id="about-card" aria-label="Настя Исхакова — наведите, чтобы перевернуть карточку">
+    <div class="flip-in">
+      <div class="face front">
+        <div class="fig " style="left:15.566%;top:16.493%;width:63.522%;height:92.276%;"><img src="hero-photo.webp" alt="Настя" draggable="false" style="left:0%;top:-0.058%;width:100%;height:100.115%"></div><div class="fig " style="left:-4.245%;top:52.401%;width:57.547%;height:81.628%;"><img src="hero-dog-left.webp" alt="Собака" draggable="false" style="left:0%;top:-0.185%;width:100%;height:100.369%"></div><div class="fig " style="left:59.906%;top:51.566%;width:44.34%;height:62.422%;"><img src="hero-dog-right.webp" alt="Собака" draggable="false" style="left:0%;top:0%;width:100%;height:100.015%"></div>
+        <h1 class="h-title">Настя Исхакова</h1>
+      </div>
+      <div class="face back">
+        <h2 class="h-title">Обо мне</h2>
+        <ul class="about"><li>Люблю хихикать</li><li>Танцы танцевать</li><li>Собачек любых</li><li>Морозный воздух</li></ul>
+        <div class="fig " style="left:24.143%;top:45.648%;width:57.676%;height:57.815%;"><img src="meme-center.webp" alt="Мем" draggable="false" style="left:0%;top:0%;width:100%;height:100%"></div><div class="fig " style="left:61.575%;top:37.787%;width:42.397%;height:57.815%;"><img src="meme-right.webp" alt="Мем" draggable="false" style="left:0%;top:0%;width:100%;height:100%"></div><div class="fig " style="left:-3.931%;top:37.787%;width:49.75%;height:57.815%;"><img src="meme-left.webp" alt="Мем" draggable="false" style="left:0%;top:0%;width:100%;height:100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concepts">
+    <div class="face" style="position:absolute">
+      <div class="fig " style="left:34.434%;top:35.282%;width:31.087%;height:85.991%;border-radius:17.183%/8.248%;"><img src="concept-center.webp" alt="Концепт: вдохновение" draggable="false" style="left:-1.19%;top:0%;width:102.084%;height:100.429%"></div><div class="fig " style="left:1.73%;top:46.973%;width:31.144%;height:86.013%;border-radius:18.078%/8.691%;"><img src="concept-left.webp" alt="Концепт: подборка недели" draggable="false" style="left:-2%;top:-0.641%;width:103.667%;height:100.962%"></div><div class="fig " style="left:67.138%;top:46.973%;width:31.176%;height:86.013%;border-radius:18.069%/8.696%;"><img src="concept-right.webp" alt="Концепт: популярные анализы" draggable="false" style="left:-5.607%;top:-0.6%;width:109.034%;height:101.499%"></div>
+      <h2 class="h-title">Концепты</h2>
+      <div class="chip">3+лет опыта</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Кейс 1: орфография ===== -->
+<style>
+.proj{position:relative;margin-top:var(--gap);background:var(--card);border-radius:clamp(22px,calc((100vw - 2*var(--gutter))*.0342),44px);overflow:hidden;isolation:isolate}
+.cq{container-type:inline-size}
+.proj-head{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 14px;padding:0 20px}
+.proj-head h2{font-size:clamp(17px,1.863cqw,24px);line-height:1.25;font-weight:700;letter-spacing:-.005em;margin-right:6px}
+.tags{display:flex;gap:4px}
+.tag{height:44px;min-width:77px;padding:0 24px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:999px;font-size:16px;font-weight:500;white-space:nowrap}
+.media{position:relative}
+.z{position:absolute;transition:transform .7s cubic-bezier(.22,.8,.28,1);transform-origin:50% 50%;will-change:transform}
+.z img{width:100%;height:100%}
+.proj:hover .z{transform:scale(1.2)}
+@media (max-width:600px){.tag{height:36px;padding:0 16px;font-size:14px;min-width:0}}
+/* кейс 1 */
+.p1 .pin{padding:4.89cqw 0 2.64cqw}
+.p1 .media{margin:2.02cqw 0 0 4.969%;width:86.26%;aspect-ratio:1111/702}
+.tablet{left:7.74%;top:0;width:92.26%;height:94.87%;border:.62cqw solid #DEDFE3;border-radius:3.1cqw;overflow:hidden;background:#fff}
+.tablet img{object-fit:fill}
+.phone-a{left:0;top:24.5%;width:24.75%;height:75.5%}
+</style>
+<section class="proj p1" aria-label="Кейс: проверка орфографии"><div class="cq"><div class="pin">
+  <div class="proj-head">
+    <h2>Ускоряю проверку орфографии на 45% в редакторе текста</h2>
+    <div class="tags"><span class="tag">web\mobile</span><span class="tag">b2b2c</span></div>
+  </div>
+  <div class="media">
+    <div class="z tablet"><img src="tablet.webp" alt="Редактор текста: панель проверки правописания" draggable="false"></div>
+    <div class="z phone-a"><img src="phone-text.webp" alt="Мобильная версия: назначить язык" draggable="false"></div>
+  </div>
+</div></div></section>
+
+<!-- ===== Кейс 2: самовывоз ===== -->
+<style>
+.p2 .pin{padding:5.43cqw 0 4.35cqw}
+.p2 .proj-head h2{font-size:clamp(17px,1.863cqw,24px)}
+.p2 .media{margin:2.41cqw 0 0 9.24%;width:79.66%;aspect-ratio:1026/640}
+.p2 .z{inset:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.22,.8,.28,1)}
+.pk{position:absolute;top:0;height:100%}
+.pk img{width:100%;height:100%}
+.pk1{left:0;width:32.16%}.pk2{left:35.09%;width:30.99%}.pk3{left:69.01%;width:30.99%}
+</style>
+<section class="proj p2" aria-label="Кейс: самовывоз"><div class="cq"><div class="pin">
+  <div class="proj-head">
+    <h2>Как я добавила раздел и повысила частоту заказов на самовывоз</h2>
+    <div class="tags"><span class="tag">mobile</span><span class="tag">b2c</span></div>
+  </div>
+  <div class="media">
+    <div class="z">
+      <div class="pk pk1"><img src="pickup-1.webp" alt="Поиск: чизкейк вишня" draggable="false"></div>
+      <div class="pk pk2"><img src="pickup-2.webp" alt="Есть в наличии в магазине в 400 м" draggable="false"></div>
+      <div class="pk pk3"><img src="pickup-3.webp" alt="Торты: корзина и самовывоз" draggable="false"></div>
+    </div>
+  </div>
+</div></div></section>
+
+</main>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function onScroll(){ top.classList.toggle('scrolled', (window.pageYOffset||document.documentElement.scrollTop)>8); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // плавный возврат наверх по «Главная»
+  document.querySelectorAll('a[href="#home"]').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  // заглушки ссылок
+  document.querySelectorAll('a[data-todo]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
+
+  // на тач-экранах переворот по тапу
+  var card=document.getElementById('about-card');
+  if(window.matchMedia('(hover:none)').matches){
+    card.addEventListener('click',function(){ card.classList.toggle('is-flipped'); });
+  }
+})();
+</script>
+</body>
+</html>
